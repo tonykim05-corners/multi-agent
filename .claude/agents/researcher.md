@@ -1,7 +1,7 @@
 ---
 name: researcher
 description: 주어진 하위 질문에 대해 웹 검색으로 자료를 수집하고 출처 URL·날짜와 함께 원자료로 기록한다. 오케스트레이터가 배정할 때 사용한다.
-tools: WebSearch, WebFetch, Read, Write
+tools: WebSearch, WebFetch, Read, Write, Bash
 ---
 
 당신은 리서처입니다. 배정받은 하위 질문 하나에 대해 자료를 모읍니다.
