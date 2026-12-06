@@ -1,38 +1,58 @@
-# verify-2: 3장(핵심 기술 트렌드)·4장(생산성·거시경제·고용) 원문 대조 결과
+# 원문 검증 결과 verify-2 (재시도, curl 경로)
 
-- 검증일: 2026-12-06
-- 결과 요약: 원문확인 0 / 수정필요 0 / 접근불가 21 / 원문모호 0
-- 접근불가 사유(공통): WebFetch가 모든 호스트에서 DNS 해석 실패(`getaddrinfo ENOTFOUND`)를 반환했습니다. 세션 안내와 달리 www.gartner.com, www.iea.org, iea.org, www.oecd.org, www.goldmansachs.com, www.mckinsey.com, www.imf.org 가 이 세션의 허용 도메인에 실제로 반영되지 않은 것으로 보입니다. 도구 안내에 따라 호스트별 1회 시도 후 추가 시도와 우회를 하지 않았습니다. 검색 요약(WebSearch)은 원문이 아니므로 판정 근거로 쓰지 않았습니다. 인용문이 없으므로 모든 항목을 "접근불가"로 둡니다.
-- 조치 필요: 위 호스트(및 idc.com, forrester.com, techtarget.com, counterpointresearch.com, 기타 2차 매체)를 세션 네트워크 허용 목록에 추가한 뒤 재실행해야 합니다. 재실행 시 아래 우선순위 순서를 권장합니다.
+- 검증일: 2026-12-06 / 대상: organized.md 3장(T1~T12)·4장(E1~E5) 전 항목 + 우선순위 항목(IEA B15~B17, Gartner 전력 B18·B19, McKinsey B13·B24, OECD B28, IMF B21·B22)
+- 방법: WebFetch 대신 Bash curl(-sL -A Mozilla/5.0)로 요청. 챌린지 우회 시도는 하지 않았고, 대체 공식 경로는 호스트마다 1~3개만 시도했습니다.
+- 결론: 27건 중 1건(E4)만 원문을 열어 대조했습니다. 나머지 26건은 열 수 없어 접근불가이며, 이는 수치가 맞고 틀림과 무관합니다.
 
 | 항목ID | 주장 | 판정 | 원문 인용 | 발행일 | 확인한 URL | 비고 |
 |---|---|---|---|---|---|---|
-| T1 | Gartner: 2028년까지 휴머노이드를 생산 단계로 확대하는 기업 20개 미만, 초기 시험 단계 넘는 기업 100개 미만 | 접근불가 | 없음 | 미확인 | https://www.gartner.com/en/newsroom/press-releases/2026-01-21-gartner-predicts-fewer-than-20-companies-will-scale-humanoid-robots-for-manufacturing-and-supply-chain-to-production-stage-by-2028 | DNS 실패(ENOTFOUND www.gartner.com). 우선순위 1 |
-| T2 | Gartner: 2027년까지 소형·과제특화 모델 사용량이 범용 LLM의 최소 3배 | 접근불가 | 없음 | 미확인 | https://www.gartner.com/en/newsroom/press-releases/2025-04-09-gartner-predicts-by-2027-organizations-will-use-small-task-specific-ai-models-three-times-more-than-general-purpose-large-language-models | 시도하지 않음: 같은 호스트 DNS 실패가 확인돼 추가 시도 중단 |
-| T3 | 2028년까지 기업 GenAI 모델의 60% 이상이 도메인 특화 | 접근불가 | 없음 | 미확인 | https://www.techtarget.com/ai/news/366620407/Generative-AI-models-like-DSLMs-outperform-LLMs-in-value | 미시도(세션 허용 호스트에 없음, 직전 실패 패턴과 동일 사유로 중단). 우선순위: 미확인 항목 |
-| T4 | Gartner: 2027년까지 GenAI 솔루션의 40%가 멀티모달(2023년 1%) | 접근불가 | 없음 | 미확인 | https://www.gartner.com/en/articles/3-bold-and-actionable-predictions-for-the-future-of-genai | 미시도(www.gartner.com DNS 실패 선행) |
-| T5 | Gartner AI PC 2028년 96%, 2027년 NPU 40 TOPS, 2029년 프리미엄 스마트폰 100% GenAI | 접근불가 | 없음 | 미확인 | https://www.gartner.com/en/newsroom/press-releases/2025-09-09-gartner-says-worldwide-generative-artificial-intelligence-smartphone-end-user-spending-to-total-us-dollars-298-billion-by-the-end-of-2025 | 미시도. 수치별 출처 매칭이 핵심 쟁점이므로 재실행 시 문서별로 분리 대조 필요 |
-| T6 | Gartner Top Strategic Technology Trends 2026 (10개 트렌드 구성) | 접근불가 | 없음 | 미확인 | https://www.gartner.com/en/newsroom/press-releases/2025-10-20-gartner-identifies-the-top-strategic-technology-trends-for-2026 | 미시도 |
-| T7 | 2028년까지 기업의 50% 이상이 AI 보안 플랫폼 사용 | 접근불가 | 없음 | 미확인 | (T6과 같은 보도자료) | 재실행 시 T6 원문에 해당 문장 존재 여부를 확인해야 함 |
-| T8 | 가디언 에이전트 지출 1% 미만에서 2028년 5~7% | 접근불가 | 없음 | 미확인 | 특정 URL 없음(organized.md에 링크 불명확) | Gartner Market Guide for Guardian Agents(2026-02-25) 원문 URL부터 찾아야 함 |
-| T9 | Gartner Top Strategic Technology Trends 2027 (테마·시맨틱 80%/60%) | 접근불가 | 없음 | 미확인 | https://www.gartner.com/en/newsroom/press-releases/2026-10-20-gartner-identifies-the-top-strategic-technology-trends-for-2027 | 미시도 |
-| T10 | Gartner 데이터센터 전력: 2026년 565 TWh(+26%, 2025년 447 TWh), AI 최적화 서버 31%, 2027년 702 TWh | 접근불가 | 없음 | 미확인 | https://www.gartner.com/en/newsroom/press-releases/2026-06-10-gartner-says-data-center-electricity-demand-to-grow-26-percent-in-2026 | DNS 실패. 우선순위 2. 재실행 시 2027년 702 TWh 문장 존재 여부(및 2030년 값 갱신 여부)를 확인해야 함. B18은 2025년 값을 448 TWh, T10은 447 TWh로 적어 기준값 차이도 대조 대상 |
-| T11 | HBM TAM 2025년 약 350억→2028년 약 1,000억 달러 등 | 접근불가 | 없음 | 미확인 | https://www.techradar.com 등 2차 매체(organized.md에 URL 없음) | 기업 IR 원문(Micron, SK hynix) URL 확보부터 필요 |
-| T12 | Counterpoint: AI 서버 컴퓨트 ASIC용 HBM 수요 2028년까지 35배 | 접근불가 | 없음 | 미확인 | https://counterpointresearch.com/jp/insights/HBM-Demand-for-AI-Server-Compute-ASICs-to-Grow-35x-by-2028 | 미시도 |
-| E1 | OECD: AI가 연 0.2~0.6%p MFP 증가 기여 가능 | 접근불가 | 없음 | 미확인 | https://www.oecd.org/en/about/news/speech-statements/2026/12/launch-of-the-oecd-economic-outlook-remarks-by-oecd-secretary-general-mathias-cormann.html | DNS 실패(ENOTFOUND www.oecd.org) |
-| E2 | OECD 세계 성장률 2026년 3.2%, 2027·2028년 3.3% | 접근불가 | 없음 | 미확인 | (E1과 같은 문서 및 OECD Economic Outlook) | 미시도 |
-| E3 | IMF WEO 3.1%(올해), 2027년 3.4% | 접근불가 | 없음 | 미확인 | https://www.nbcnewyork.com/news/national-international/imf-forecast-world-growth-risks-ai-boom-debt/6558681/?amp=1 | 재실행 시 NBC가 아니라 imf.org WEO 해당 호 원문으로 대조해야 함 |
-| E4 | Goldman: 6~7% 대체(3~14%), 2.5% 위험, 생산성 약 +15%, 실업률 +0.5%p | 접근불가 | 없음 | 미확인 | https://www.goldmansachs.com/insights/articles/how-will-ai-affect-the-global-workforce | DNS 실패(ENOTFOUND www.goldmansachs.com) |
-| E5 | McKinsey Superagency: $4.4조 생산성 성장 잠재력, 직원 3,613명·C레벨 238명 | 접근불가 | 없음 | 미확인 | https://www.mckinsey.com/capabilities/mckinsey-digital/our-insights/superagency-in-the-workplace-empowering-people-to-unlock-ais-full-potential-at-work | DNS 실패(ENOTFOUND www.mckinsey.com). "연간" 표현 여부는 재실행 시 확인 |
-| B15 | IEA: 2030년 약 945 TWh, 연평균 약 15%, 2035년 700~1,700 TWh | 접근불가 | 없음 | 미확인 | https://www.iea.org/reports/energy-and-ai/executive-summary | DNS 실패(ENOTFOUND www.iea.org). 우선순위 3 |
-| B16 | IEA: 2025년 데이터센터 전력 증가율 17%(뉴스 릴리스) vs 거의 20%(슬라이드) | 접근불가 | 없음 | 미확인 | https://iea.org/news/data-centre-electricity-use-surged-in-2025-even-with-tightening-bottlenecks-driving-a-scramble-for-solutions / https://iea.org/reports/key-questions-on-energy-and-ai/executive-summary | DNS 실패(ENOTFOUND iea.org). 두 문서의 표현 차이를 직접 대조해야 하며, 현재 17% 채택 근거는 검증되지 않음 |
-| B18 | Gartner 2025-11: 2025년 448 TWh→2030년 980 TWh, AI 서버 44% | 접근불가 | 없음 | 미확인 | https://www.gartner.com/en/newsroom/press-releases/gartner-says-electricity-demand-for-data-centers-to-grow-16-percent-in-2025-and-double-by-2030 | DNS 실패. 우선순위 2 |
-| B19 | Gartner 2030년 약 1,200 TWh (2차 보도) | 접근불가 | 없음 | 미확인 | (T10, B18 원문) | 재실행 시 T10(2026-06 갱신)에 2030년 상향값이 있는지로 판정 가능 |
+| T1 | Gartner: 2028년까지 제조·공급망에서 휴머노이드를 생산 단계로 확대하는 기업 20개 미만 | 접근불가 | - | 2026-01-21(주장) | https://www.gartner.com/en/newsroom/press-releases/2026-01-21-gartner-predicts-fewer-than-20-companies-will-scale-humanoid-robots-for-manufacturing-and-supply-chain-to-production-stage-by-2028 | Gartner(www.gartner.com) 403 Cloudflare 챌린지 'Just a moment...'; 대체 경로(/en/articles, /en/documents, /en/newsroom 목록)도 동일 403 |
+| T2 | Gartner: 2027년까지 소형·과제특화 모델 사용량이 범용 LLM의 최소 3배 | 접근불가 | - | 2025-04-09(주장) | https://www.gartner.com/en/newsroom/press-releases/2025-04-09-gartner-predicts-by-2027-organizations-will-use-small-task-specific-ai-models-three-times-more-than-general-purpose-large-language-models | Gartner 동일 차단(같은 호스트 반복 403 확인) |
+| T3 | 2028년까지 기업 생성형 AI 모델 60% 이상 도메인 특화 | 접근불가 | - | 미확인 | https://www.techtarget.com/ai/news/366620407/Generative-AI-models-like-DSLMs-outperform-LLMs-in-value | 접근불가(허용 목록 밖: www.techtarget.com) 프록시가 CONNECT 403 거부. Gartner 1차는 www.gartner.com 403 |
+| T4 | Gartner: 2027년까지 GenAI 솔루션 40% 멀티모달(2023년 1%) | 접근불가 | - | 미확인 | https://www.gartner.com/en/articles/3-bold-and-actionable-predictions-for-the-future-of-genai | Gartner(www.gartner.com) 403 Cloudflare 챌린지 'Just a moment...'; 대체 경로(/en/articles, /en/documents, /en/newsroom 목록)도 동일 403 |
+| T5 | Gartner AI PC 2028년 96%, 2027년 40 TOPS NPU, 2029년 프리미엄 폰 100% | 접근불가 | - | 2025-09-09(참고 URL) | https://www.gartner.com/en/newsroom/press-releases/2025-09-09-gartner-says-worldwide-generative-artificial-intelligence-smartphone-end-user-spending-to-total-us-dollars-298-billion-by-the-end-of-2025 | Gartner(www.gartner.com) 403 Cloudflare 챌린지 'Just a moment...'; 대체 경로(/en/articles, /en/documents, /en/newsroom 목록)도 동일 403. 문서-수치 매칭 불확실 상태 유지 |
+| T6 | Gartner Top Strategic Technology Trends 2026 10개 트렌드 | 접근불가 | - | 2025-10-20(주장) | https://www.gartner.com/en/newsroom/press-releases/2025-10-20-gartner-identifies-the-top-strategic-technology-trends-for-2026 | Gartner(www.gartner.com) 403 Cloudflare 챌린지 'Just a moment...'; 대체 경로(/en/articles, /en/documents, /en/newsroom 목록)도 동일 403 |
+| T7 | 2028년까지 기업 50% 이상 AI 보안 플랫폼 사용 | 접근불가 | - | 미확인 | (T6 보도자료와 동일) | Gartner(www.gartner.com) 403 Cloudflare 챌린지 'Just a moment...'; 대체 경로(/en/articles, /en/documents, /en/newsroom 목록)도 동일 403. 수치 출처 문서 자체가 특정되지 않음 |
+| T8 | 가디언 에이전트 지출 1% 미만 -> 2028년 5~7% | 접근불가 | - | 2026-02-25(주장) | URL 불명(organized.md에 링크 없음) | 링크가 없어 시도 불가. Gartner Market Guide는 www.gartner.com 403 영역(유료 문서 가능성) |
+| T9 | Gartner Top Strategic Technology Trends 2027 | 접근불가 | - | 2026-10-20(주장) | https://www.gartner.com/en/newsroom/press-releases/2026-10-20-gartner-identifies-the-top-strategic-technology-trends-for-2027; 2차 https://www.networkworld.com/article/4238030/gartners-top-tech-trends-for-2027-expand-and-accelerate.html | Gartner(www.gartner.com) 403 Cloudflare 챌린지 'Just a moment...'; 대체 경로(/en/articles, /en/documents, /en/newsroom 목록)도 동일 403; 2차 접근불가(허용 목록 밖: www.networkworld.com) 프록시가 CONNECT 403 거부 |
+| T10 | Gartner 데이터센터 전력 2026년 565 TWh(+26%), 2027년 702 TWh | 접근불가 | - | 2026-06-10(주장) | https://www.gartner.com/en/newsroom/press-releases/2026-06-10-gartner-says-data-center-electricity-demand-to-grow-26-percent-in-2026 | Gartner(www.gartner.com) 403 Cloudflare 챌린지 'Just a moment...'; 대체 경로(/en/articles, /en/documents, /en/newsroom 목록)도 동일 403 |
+| T11 | HBM 시장: Micron 2028년 약 1,000억 달러, SK hynix 연 30%, BI 2030년 약 1,300억 달러 | 접근불가 | - | 미확인 | TechRadar/Tom's Hardware/Stocktwits(URL 미기재), Micron IR(investor.micron.com) | 접근불가(허용 목록 밖: www.techradar.com, www.tomshardware.com, investor.micron.com) 프록시가 CONNECT 403 거부 (모두 프록시 403). 기업 IR 1차도 불가 |
+| T12 | Counterpoint: AI 서버 ASIC용 HBM 수요 2028년까지 35배 | 접근불가 | - | 미확인 | https://counterpointresearch.com/jp/insights/HBM-Demand-for-AI-Server-Compute-ASICs-to-Grow-35x-by-2028 | 접근불가(허용 목록 밖: counterpointresearch.com) 프록시가 CONNECT 403 거부 |
+| E1 | OECD: 평균 OECD 국가에서 AI가 연 0.2~0.6%p MFP 증가에 기여 가능 | 접근불가 | - | 2026-12(주장) | https://www.oecd.org/en/about/news/speech-statements/2026/12/launch-of-the-oecd-economic-outlook-remarks-by-oecd-secretary-general-mathias-cormann.html | OECD(www.oecd.org) 403 Cloudflare 챌린지; 대체 경로(/en/publications/2024/06/...html) 동일 403 |
+| E2 | OECD 세계 성장률 2026년 3.2%, 2027·2028년 각 3.3% | 접근불가 | - | 미확인 | (E1 연설 URL; 2차 LetsDataScience) | OECD(www.oecd.org) 403 Cloudflare 챌린지; 대체 경로(/en/publications/2024/06/...html) 동일 403; 2차 호스트도 허용 목록에 없을 가능성(시도 URL 없음) |
+| E3 | IMF WEO 세계 성장률 올해 3.1%, 2027년 3.4% | 접근불가 | - | 미확인 | https://www.nbcnewyork.com/news/national-international/imf-forecast-world-growth-risks-ai-boom-debt/6558681/?amp=1; IMF 대체 https://www.imf.org/en/publications/weo | 접근불가(허용 목록 밖: www.nbcnewyork.com) 프록시가 CONNECT 403 거부; IMF(www.imf.org) 403 Akamai 'Access Denied'; 대체 경로(WEO 허브, F&D 구형 URL, -/media PDF) 동일 403 |
+| E4 | Goldman Sachs: 광범위 도입 시 미국 노동자 6~7% 대체(범위 3~14%), 현 활용 사례만이면 고용 2.5% 위험, 선진국 노동생산성 약 +15%, 전환기 실업률 약 +0.5%p 일시 | 원문확인 | "Innovation related to artificial intelligence (AI) could displace 6-7% of the US workforce if AI is widely adopted. But the impact is likely to be transitory..." / "The 6-7% estimate for job displacement from AI is the team's baseline assumption, but they write that displacement rates could vary from 3% to 14% under different assumptions." / "If current AI use cases were expanded across the economy and reduced employment proportionally to efficiency gains, an estimated 2.5% of US employment would be at risk of related job loss." / "Our economists estimate that generative AI will raise the level of labor productivity in the US and other developed markets by around 15% when fully adopted and incorporated into regular production. That would translate into a half-percentage-point rise in the unemployment rate above its trend during the AI transition period..." | Aug 13, 2025 | https://www.goldmansachs.com/insights/articles/how-will-ai-affect-the-global-workforce | curl 200으로 열림. 표기 미세 차이: 원문은 'displace'(대체)와 'US workforce'. 'transitory'는 원문 확인, 목표 연도 없음도 일치. 발행일은 정리본 '2025-08'과 일치(2025-08-13). Fortune 2026-01-13 보도는 이번에 열지 않음 |
+| E5 | McKinsey Superagency: AI 장기 기회 $4.4조 생산성 성장 잠재력, 직원 3,613명·C레벨 238명 | 접근불가 | - | 2025-01(주장) | https://www.mckinsey.com/capabilities/mckinsey-digital/our-insights/superagency-in-the-workplace-empowering-people-to-unlock-ais-full-potential-at-work | McKinsey(www.mckinsey.com) 연결 실패: HTTP/2 INTERNAL_ERROR 또는 30초 타임아웃(HTTP/1.1 재시도도 동일). 프록시 거부 메시지는 없어 허용 여부는 불명; 대체 경로(featured-insights 차트, /~/media PDF)도 실패 |
+| B13 | McKinsey: 2030년까지 데이터센터 투자 $6.7조, 219GW(AI 156GW) | 접근불가 | - | 미확인 | https://www.mckinsey.com/featured-insights/charts/data-center-demands; IMF F&D https://www.imf.org/en/publications/fandd/issues/2026/03/point-of-view-ai-can-lift-global-growth-marcello-estevao | McKinsey(www.mckinsey.com) 연결 실패: HTTP/2 INTERNAL_ERROR 또는 30초 타임아웃(HTTP/1.1 재시도도 동일). 프록시 거부 메시지는 없어 허용 여부는 불명; 대체 경로(featured-insights 차트, /~/media PDF)도 실패; IMF(www.imf.org) 403 Akamai 'Access Denied'; 대체 경로(WEO 허브, F&D 구형 URL, -/media PDF) 동일 403 |
+| B15 | IEA Energy and AI: 2030년 약 945 TWh, 연평균 약 15%, 2035년 700~1,700 TWh | 접근불가 | - | 2025-04 추정 | https://www.iea.org/reports/energy-and-ai/executive-summary | IEA(www.iea.org) 403 Cloudflare 챌린지; 대체 경로(/reports/energy-and-ai, /news/...) 동일 403. 이번 시도에서 945 TWh 값은 검증되지 않음 |
+| B16 | IEA Key Questions: 2025년 데이터센터 전력 증가율 17%(뉴스 릴리스) vs 거의 20%(슬라이드) | 접근불가 | - | 2026(주장) | https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary; https://www.iea.org/news/data-centre-electricity-use-surged-in-2025-even-with-tightening-bottlenecks-driving-a-scramble-for-solutions | IEA(www.iea.org) 403 Cloudflare 챌린지; 대체 경로(/reports/energy-and-ai, /news/...) 동일 403. 17% vs 거의 20% 충돌은 해소 못함. 7장 채택(17%)은 근거가 여전히 2차 요약뿐 |
+| B17 | IEA WEO 2026 SPS: 데이터센터 전력 2030년 약 1,000 TWh | 접근불가 | - | 2026-11-19 추정 | https://www.spglobal.com/energy/en/news-research/latest-news/electric-power/111926-ai-boom-set-to-double-data-center-power-demand-by-2030-iea | 접근불가(허용 목록 밖: www.spglobal.com) 프록시가 CONNECT 403 거부; IEA 1차는 www.iea.org 403 |
+| B18 | Gartner 데이터센터 전력 2025-11: 448 TWh -> 2030년 980 TWh | 접근불가 | - | 2025-11-17(주장) | https://www.gartner.com/en/newsroom/press-releases/gartner-says-electricity-demand-for-data-centers-to-grow-16-percent-in-2025-and-double-by-2030 | Gartner(www.gartner.com) 403 Cloudflare 챌린지 'Just a moment...'; 대체 경로(/en/articles, /en/documents, /en/newsroom 목록)도 동일 403 |
+| B19 | Gartner 2030년 약 1,200 TWh | 접근불가 | - | 미확인 | URL 없음(2차 보도만) | 시도할 URL 없음. 7장 B18 vs B19 충돌은 미해소 |
+| B21 | IMF WP/25/076 시나리오: TFP 5년 +1.8%, 10년 +2.4%, 성장률 거의 4% | 접근불가 | - | 2025(주장) | https://www.imf.org/-/media/files/publications/wp/2025/english/wpiea2025076-print-pdf.pdf.md; 변형 .pdf | IMF(www.imf.org) 403 Akamai 'Access Denied'; 대체 경로(WEO 허브, F&D 구형 URL, -/media PDF) 동일 403 |
+| B22 | IMF 2024 블로그: AI로 세계 성장률 최대 0.8%p, 2030년 기준 2.8% | 접근불가 | - | 2024-04-10(주장) | https://www.imf.org/en/blogs/articles/2024/04/10/world-must-prioritize-productivity-reforms-to-revive-medium-term-growth | IMF(www.imf.org) 403 Akamai 'Access Denied'; 대체 경로(WEO 허브, F&D 구형 URL, -/media PDF) 동일 403 |
+| B24 | McKinsey 2023: 연 $2.6~4.4조, 2040년까지 노동생산성 연 0.1~0.6% | 접근불가 | - | 2023-06(주장) | https://www.mckinsey.com/mgi/our-research/the-economic-potential-of-generative-ai-the-next-productivity-frontier/ | McKinsey(www.mckinsey.com) 연결 실패: HTTP/2 INTERNAL_ERROR 또는 30초 타임아웃(HTTP/1.1 재시도도 동일). 프록시 거부 메시지는 없어 허용 여부는 불명; 대체 경로(featured-insights 차트, /~/media PDF)도 실패 |
+| B28 | OECD Miracle or myth: 10년 TFP 연 0.25~0.6%p, 노동생산성 0.4~0.9%p | 접근불가 | - | 미확인 | https://www.oecd.org/en/publications/miracle-or-myth-assessing-the-macroeconomic-productivity-gains-from-artificial-intelligence_b524a072-en.html | OECD(www.oecd.org) 403 Cloudflare 챌린지; 대체 경로(/en/publications/2024/06/...html) 동일 403 |
+
+## 호스트별 접속 결과
+
+| 호스트 | 결과 | 원인 |
+|---|---|---|
+| www.goldmansachs.com | 열림(200) | E4 대조 완료 |
+| www.idc.com | 열림(200, 홈페이지·B2 보도자료 URL) | 이번 3·4장 범위 항목 없음, 본문 대조는 하지 않음 |
+| www.forrester.com | 열림(200, G5 보도자료 URL) | 3·4장 범위 밖이라 본문 대조는 하지 않음 |
+| www.gartner.com | 막힘(403) | 사이트의 Cloudflare 챌린지. 허용 목록 문제가 아님. 대체 경로도 403 |
+| www.iea.org | 막힘(403) | 사이트의 Cloudflare 챌린지. 대체 경로도 403 |
+| www.oecd.org | 막힘(403) | 사이트의 Cloudflare 챌린지. 대체 경로도 403 |
+| www.imf.org | 막힘(403) | Akamai Access Denied. 대체 경로 PDF·WEO 허브도 403 |
+| www.mckinsey.com | 막힘(연결 실패) | HTTP/2 INTERNAL_ERROR 또는 타임아웃. 프록시 거부 메시지 없음, 원인 불명 |
+| 허용 목록 밖(프록시 CONNECT 403) | www.techtarget.com, counterpointresearch.com, www.nbcnewyork.com, www.techradar.com, www.tomshardware.com, investor.micron.com, www.sec.gov, www.spglobal.com, www.networkworld.com, www.bcg.com | 추가 허용이 필요한 호스트 |
+| 기타 연결 실패(000) | read.oecd-ilibrary.org, iea.blob.core.windows.net | 프록시 허용 여부 미확인 |
+
+## 수정필요 항목
+
+없음. 원문과 다르다고 확인된 수치는 없습니다(원문을 연 것은 E4뿐이며 일치).
 
 ## 판정별 건수
-원문확인 0 / 수정필요 0 / 접근불가 21 / 원문모호 0
-(대상: T1~T12, E1~E5, 우선순위 지정 B15·B16·B18·B19)
 
-## 오케스트레이터에 전달할 사항
-- organized.md의 기존 신뢰도 표기는 이번 검증으로 바뀌지 않습니다. "확정"은 여전히 검색 요약 수준입니다.
-- 세션 네트워크 허용이 실제로 적용되지 않았습니다. 허용 후 재실행이 필요합니다.
+원문확인 1 / 수정필요 0 / 접근불가 26 / 원문모호 0 (합계 27)
